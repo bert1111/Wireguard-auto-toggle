@@ -19,6 +19,7 @@ First tab same as above.
 On the trigger tab set start at event, logbook NetworkProfile/Operational, source is "Networkprofile" and event-id is "10000".
 I added a timeout for 5 seconds here too.
 On the actions tab, again set cmd.exe and add /c "C:\Path\to\Wireguard Profile\WireguardToggle.bat" to parameters.
+Also remove the battery option.
 On the next tab I didn't add anything.
 
 
