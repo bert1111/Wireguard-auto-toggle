@@ -1,11 +1,18 @@
 @echo off
-REM Controleer of de WireGuardTunnel$name_of_your_connection-service actief is
-sc query WireGuardTunnel$name_of_your_connection | find "RUNNING" >nul
+REM Stop eventuele oude WireGuard services
+sc stop WireGuardTunnel$client >nul 2>&1
+timeout /t 3 >nul
+taskkill /IM wireguard.exe /F >nul 2>&1
+taskkill /IM wireguard-service.exe /F >nul 2>&1
+taskkill /IM wireguard-tunnelservice.exe /F >nul 2>&1
+
+REM Controleer of de service draait
+sc query WireGuardTunnel$client | find "RUNNING" >nul
 if %errorlevel%==0 (
-    REM Service draait al — niets doen
     exit /b 0
 ) else (
-    REM Service is niet actief — start deze
-    "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Path\to\Wireguard Profile\conf_file.conf"
+    REM Start de WireGuard tunnel opnieuw
+    "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Windows\System32\Wireguard Profile\client.conf"
 )
 exit /b 0
+
